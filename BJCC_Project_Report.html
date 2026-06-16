@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BJCC – Full Project Report | Bhashini Judicial Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #4F46E5;
+    --primary-light: #818CF8;
+    --accent: #06B6D4;
+    --accent2: #10B981;
+    --orange: #F59E0B;
+    --red: #EF4444;
+    --bg: #0F0F1A;
+    --surface: #161627;
+    --surface2: #1E1E35;
+    --border: rgba(99,102,241,0.2);
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0F0F1A 0%, #1A0A2E 50%, #0A1628 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(79,70,229,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(79,70,229,0.3), rgba(6,182,212,0.3));
+    border: 1px solid rgba(99,102,241,0.4);
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    margin-bottom: 30px;
+    position: relative; z-index: 1;
+  }
+  .cover-emoji { font-size: 80px; margin-bottom: 20px; position: relative; z-index: 1; }
+  .cover h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #818CF8, #06B6D4, #10B981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .cover h2 {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+  .cover-team {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+    position: relative; z-index: 1;
+  }
+  .member-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .member-chip .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .cover-meta {
+    color: var(--muted);
+    font-size: 13px;
+    position: relative; z-index: 1;
+  }
+  .cover-divider {
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    margin: 30px auto;
+    position: relative; z-index: 1;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 36px;
+    padding-left: 46px;
+  }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 3px;
+    margin-bottom: 48px;
+    margin-left: 46px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .card.bhargvesh::before { background: linear-gradient(90deg, #EF4444, #F97316); }
+  .card.anjali::before { background: linear-gradient(90deg, #F59E0B, #FCD34D); }
+  .card.aradhya::before { background: linear-gradient(90deg, #10B981, #06B6D4); }
+  .card.manik::before { background: linear-gradient(90deg, #4F46E5, #818CF8); }
+  .card.neutral::before { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+  .member-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .member-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    flex-shrink: 0;
+  }
+  .avatar-b { background: linear-gradient(135deg, #EF4444, #F97316); color: white; }
+  .avatar-a { background: linear-gradient(135deg, #F59E0B, #FCD34D); color: #1a1a1a; }
+  .avatar-ar { background: linear-gradient(135deg, #10B981, #06B6D4); color: white; }
+  .avatar-m { background: linear-gradient(135deg, #4F46E5, #818CF8); color: white; }
+
+  .member-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .member-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .contrib-section h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .contrib-section h4::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  ul.contrib-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  ul.contrib-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  ul.contrib-list li::before {
+    content: '▸';
+    color: var(--primary-light);
+    font-size: 12px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  ul.contrib-list li strong { color: var(--white); }
+  ul.contrib-list li code {
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+    color: var(--primary-light);
+    font-family: 'Courier New', monospace;
+  }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin-bottom: 28px; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: rgba(79,70,229,0.2); }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary-light);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  tbody td { padding: 12px 18px; font-size: 13px; color: var(--text); }
+  tbody td:first-child { font-weight: 600; color: var(--white); }
+  .tag-yes { color: #10B981; font-weight: 700; }
+  .tag-no { color: #EF4444; font-weight: 700; }
+
+  /* ── COMPARISON SECTION ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .compare-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .compare-box.our { border-top: 3px solid var(--accent2); }
+  .compare-box.theirs { border-top: 3px solid var(--red); }
+  .compare-box h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .compare-box.our h4 { color: var(--accent2); }
+  .compare-box.theirs h4 { color: #FC8181; }
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .compare-item .icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+  /* ── TECH STACK ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .tech-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tech-card .tech-layer {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    margin-bottom: 6px;
+  }
+  .tech-card .tech-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .tech-card .tech-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #818CF8, #06B6D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ── ARCHITECTURE ── */
+  .arch-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 32px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 64px 0;
+  }
+
+  /* ── LANG TABLE ── */
+  .lang-badge {
+    display: inline-block;
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: #10B981;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .lang-badge.partial {
+    background: rgba(245,158,11,0.15);
+    border-color: rgba(245,158,11,0.3);
+    color: #F59E0B;
+  }
+
+  /* ── API ENDPOINT ── */
+  .endpoint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .method {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 11px;
+    font-family: monospace;
+    min-width: 50px;
+    text-align: center;
+  }
+  .method.get { background: rgba(16,185,129,0.2); color: #10B981; border: 1px solid rgba(16,185,129,0.3); }
+  .method.post { background: rgba(245,158,11,0.2); color: #F59E0B; border: 1px solid rgba(245,158,11,0.3); }
+  .endpoint-path { font-family: monospace; color: var(--primary-light); font-size: 12px; }
+  .endpoint-desc { color: var(--muted); font-size: 12px; margin-left: auto; }
+
+  /* ── INNOVATION BOXES ── */
+  .innovation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+  .innovation-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .innovation-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.04;
+  }
+  .innovation-box.i1::before { background: radial-gradient(circle at top left, #4F46E5, transparent); }
+  .innovation-box.i2::before { background: radial-gradient(circle at top right, #F59E0B, transparent); }
+  .innovation-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 60px;
+    font-weight: 900;
+    opacity: 0.08;
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+    color: white;
+  }
+  .innovation-box .icon { font-size: 36px; margin-bottom: 14px; display: block; }
+  .innovation-box h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .innovation-box p { font-size: 13px; color: var(--muted); line-height: 1.7; position: relative; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .footer strong { color: var(--primary-light); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; color: #111; }
+    .cover { background: #1a1a2e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-sep { margin: 30px 0; }
+    .container { padding: 30px 20px; }
+  }
+
+  /* ── HIGHLIGHT ── */
+  mark {
+    background: rgba(79,70,229,0.25);
+    color: var(--primary-light);
+    border-radius: 3px;
+    padding: 1px 4px;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ COVER PAGE ════════════════ -->
+<div class="cover">
+  <div class="cover-badge">🇮🇳 Government AI Innovation · Minor Project Report</div>
+  <div class="cover-emoji">⚖️</div>
+  <h1>Bharat Judicial<br/>Court Connect</h1>
+  <h2>Bhashini-Integrated Real-Time Judicial Assistant<br/>for Multilingual Legal Access</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-team">
+    <div class="member-chip">
+      <span class="dot" style="background:#EF4444"></span>
+      <strong>Bhargvesh</strong> — Team Lead
+    </div>
+    <div class="member-chip">
+      <span class="dot" style="background:#F59E0B"></span>
+      <strong>Anjali</strong> — Frontend Developer
+    </div>
+    <div class="member-chip">
+      <span class="dot" style="background:#10B981"></span>
+      <strong>Aradhya</strong> — AI/NLP Engineer
+    </div>
+    <div class="member-chip">
+      <span class="dot" style="background:#818CF8"></span>
+      <strong>Manik</strong> — Mobile Developer
+    </div>
+  </div>
+  <div class="cover-meta">
+    JK Governance System · India Innovation Prototype · May 2026
+  </div>
+</div>
+
+<!-- ════════════════ EXECUTIVE SUMMARY ════════════════ -->
+<div class="container">
+  <div class="section-title">📌 Executive Summary</div>
+  <div class="section-subtitle">What is BJCC and why does it matter?</div>
+  <div class="section-line"></div>
+
+  <div class="card neutral">
+    <p style="font-size:15px; line-height:1.9; color: var(--text);">
+      <strong style="color:white">BJCC (Bharat Judicial Court Connect)</strong> is a full-stack, AI-powered, multilingual judicial access platform purpose-built for Indian citizens — especially those in <mark>Jammu & Kashmir</mark>. The platform bridges the critical gap between the Indian legal system and ordinary citizens by enabling them to search court cases, understand judgments, file grievances, and interact with an AI legal assistant — all in their <strong style="color:white">own native language</strong> (Hindi, Dogri, Kashmiri, Urdu, or English).
+    </p>
+    <br/>
+    <p style="font-size:14px; color: var(--muted);">
+      The system is built across <strong style="color:white">three layers</strong>: a Python FastAPI backend with MongoDB, a React web frontend (Governance Portal), and a React Native mobile application (BJCC App) — making it truly accessible from any device. It integrates India's official <strong style="color:white">Bhashini ULCA</strong> government translation API, <strong style="color:white">OpenAI Whisper & GPT-4o-mini</strong>, <strong style="color:white">NVIDIA NIM LLM</strong>, and <strong style="color:white">Indian Kanoon</strong> legal database.
+    </p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Platforms<br/>(Web + Mobile + Backend)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Indian Languages<br/>Supported</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">7MB</span>
+      <span class="stat-label">Translation Cache<br/>Pre-built</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Legal Categories<br/>Classified by AI</span>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ TEAM CONTRIBUTIONS ════════════════ -->
+  <div class="section-title">👥 Team Members & Contributions</div>
+  <div class="section-subtitle">A detailed breakdown of what each team member built</div>
+  <div class="section-line"></div>
+
+  <!-- BHARGVESH -->
+  <div class="card bhargvesh">
+    <div class="member-header">
+      <div class="member-avatar avatar-b">B</div>
+      <div class="member-info">
+        <h3>Bhargvesh</h3>
+        <span class="member-role">🔴 Team Lead · Backend · MongoDB · Mobile App</span>
+      </div>
+    </div>
+    <div class="contrib-section">
+      <h4>⚙️ Backend Architecture</h4>
+      <ul class="contrib-list">
+        <li><strong>Designed and built the entire FastAPI backend</strong> — <code>backend/app/main.py</code> is the core server powering the whole platform with CORS, static file serving, and route registration</li>
+        <li><strong>MongoDB integration</strong> — <code>backend/app/mongo.py</code> connects to <code>bharatcourtconnect_app</code> database with <code>users_collection</code> and <code>judicial_docs_collection</code>. Built a smart <code>MongoCollectionMock</code> fallback so the app never crashes without MongoDB</li>
+        <li><strong>Authentication system</strong> — <code>backend/app/auth_store.py</code>: JWT-based login/signup with bcrypt password hashing, Google OAuth support, and a pre-seeded demo account that always works</li>
+        <li><strong>Docker configuration</strong> — <code>Dockerfile</code> and <code>docker-compose.yml</code> for full-stack containerized deployment</li>
+        <li><strong>Windows batch scripts</strong> — <code>run-backend.bat</code>, <code>run-frontend.bat</code>, <code>run-android.bat</code>, <code>run-tunnel.bat</code> for one-click startup</li>
+        <li><strong>ngrok tunneling</strong> — <code>ngrok-config.yml</code> for exposing the local backend to the mobile app over internet</li>
+        <li><strong>Utility/patch scripts</strong> — <code>patch.js</code> (10KB) and <code>patch.py</code> (25KB) for codebase maintenance</li>
+        <li><strong>Environment configuration</strong> — set up <code>backend/.env</code> with OpenAI, Bhashini, NVIDIA, and Google Scholar API key management</li>
+      </ul>
+    </div>
+    <div class="contrib-section">
+      <h4>📱 Mobile App (React Native)</h4>
+      <ul class="contrib-list">
+        <li><strong>Built and configured the React Native Expo mobile app</strong> — <code>mobile/App.js</code> root navigator with bottom tabs (Home, Search, Profile) + stack screens (CaseDetails, Login, Signup, ServerConfig)</li>
+        <li><strong>Smooth animated tab transitions</strong> — <code>FloatingTabBar</code> with BlurView glassmorphism and fade/slide-up auth transitions</li>
+        <li><strong>ServerConfigScreen.js</strong> — lets users dynamically point the mobile app to any backend URL (critical for demo/deployment)</li>
+        <li><strong>EAS Build config</strong> — <code>eas.json</code> set up for Android APK generation and Expo Application Services</li>
+        <li><strong>App icon generation</strong> — <code>generate-icons.js</code> script for creating all required app icon sizes</li>
+        <li><strong>API client initialization</strong> — <code>initBaseUrl()</code> loads the saved server URL before any screen renders</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ANJALI -->
+  <div class="card anjali">
+    <div class="member-header">
+      <div class="member-avatar avatar-a">A</div>
+      <div class="member-info">
+        <h3>Anjali</h3>
+        <span class="member-role">🟡 Frontend Developer · React UI · Governance Portal</span>
+      </div>
+    </div>
+    <div class="contrib-section">
+      <h4>🌐 React + Vite Web Frontend</h4>
+      <ul class="contrib-list">
+        <li><strong>Built the entire React + Vite governance portal</strong> — citizen-facing web interface at <code>http://localhost:5173</code></li>
+        <li><strong>AuthLogin.jsx</strong> (22KB) — full login page with form validation, JWT token storage, and animated UI</li>
+        <li><strong>IndiaInnovation.jsx</strong> (145KB — largest file in the project) — the main innovation demo page with judicial search, AI assistant interface, and UPI payment system all in one</li>
+        <li><strong>IndiaInnovation.css</strong> (63KB) + <code>india_innovation_shadow.css</code> (13KB) — premium dark-mode UI with glassmorphism, gradient effects, and micro-animations</li>
+        <li><strong>BrowseJudgments.jsx</strong> and <strong>BrowseLaws.jsx</strong> — dedicated pages for browsing Supreme Court judgments and Indian Acts with filter controls</li>
+        <li><strong>SearchCasePage.jsx</strong> (27KB) — advanced search interface with category, court, language filters and result cards</li>
+        <li><strong>CaseDetails.jsx</strong> (77KB) — detailed case viewer with full judgment sections (Facts, Issues, Reasoning, Conclusion), citations, and Bhashini translation output</li>
+        <li><strong>PaymentDemo.jsx</strong> (14KB) — the Offline UPI Sound Wave demo UI with token creation, audio playback, and receiver decode flow</li>
+        <li><strong>ui_translations.js</strong> (76KB) — a massive multilingual dictionary covering all UI text in 5+ Indian languages, used across both web and mobile</li>
+        <li><strong>cbdc_theme.css</strong> (24KB) — the premium CBDC (digital currency) theme styling for the payment demo screens</li>
+        <li><strong>Vite build config</strong> — <code>vite.config.js</code> with API proxy rules and production optimization settings</li>
+        <li><strong>ThemeContext.jsx</strong> — React context for global dark/light theme management across the portal</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ARADHYA -->
+  <div class="card aradhya">
+    <div class="member-header">
+      <div class="member-avatar avatar-ar">Ar</div>
+      <div class="member-info">
+        <h3>Aradhya</h3>
+        <span class="member-role">🟢 AI/NLP Engineer · Bhashini · LLM Integration · Translation</span>
+      </div>
+    </div>
+    <div class="contrib-section">
+      <h4>🤖 Bhashini Service (Core AI)</h4>
+      <ul class="contrib-list">
+        <li><strong>bhashini_service.py</strong> (505 lines, 23KB) — the most complex service in the project. A 3-tier translation system: <code>deep-translator (Google)</code> → <code>Bhashini ULCA API</code> → <code>NVIDIA NIM LLM</code></li>
+        <li><strong>Bhashini ULCA Pipeline API</strong> — government-grade translation and Text-to-Speech with full language code mapping for all Indian scripts</li>
+        <li><strong>NVIDIA NIM LLM integration</strong> — uses <code>meta/llama-3.1-8b-instruct</code> as a translation fallback with legal-context-aware prompting</li>
+        <li><strong>NVIDIA TTS</strong> — text-to-speech via NVIDIA audio API with WAV output and base64 encoding for browser playback</li>
+        <li><strong>Indian Kanoon API connector</strong> — queries the official Indian legal database with normalized field extraction for case data</li>
+        <li><strong>Indian Kanoon web scraper</strong> — custom HTML parser using regex to extract case results when the API is unavailable (no token required)</li>
+        <li><strong>NVIDIA AI Legal Search</strong> — fallback that uses LLM to generate structured realistic judicial case results for any query</li>
+        <li><strong>Text chunking algorithm</strong> — splits long legal texts at sentence boundaries to prevent garbled translation output</li>
+      </ul>
+    </div>
+    <div class="contrib-section">
+      <h4>🧠 LLM Service & AI Engine</h4>
+      <ul class="contrib-list">
+        <li><strong>llm_service.py</strong> (262 lines) — OpenAI GPT-4o-mini integration: citizen Q&A chat, complaint classification, structured analysis, officer AI brief generation</li>
+        <li><strong>Offline fallback mode</strong> — rule-based response system that works without any API key — the app never returns a blank response</li>
+        <li><strong>ai_engine.py</strong> (229 lines) — 15 legal categories with multilingual keyword patterns, <code>SequenceMatcher</code> duplicate detection, statistical spike alerts, and optional <code>IsolationForest</code> ML anomaly detection</li>
+        <li><strong>speech_to_text.py</strong> — OpenAI Whisper-based ASR service for voice-to-text in Indian languages</li>
+        <li><strong>translation_cache.json</strong> (7MB) — pre-cached translation data for instant multilingual UI responses without API calls</li>
+        <li><strong>Test suite</strong> — wrote <code>test_google_trans.py</code>, <code>test_lang.py</code>, <code>test_localize.py</code>, <code>test_localize_async.py</code>, <code>test_search.py</code>, <code>test_trans.py</code> for comprehensive AI service validation</li>
+        <li><strong>Diagnostic scripts</strong> — <code>diag.py</code>, <code>diag2.py</code>, <code>diag3.py</code> for debugging translation and search services</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MANIK -->
+  <div class="card manik">
+    <div class="member-header">
+      <div class="member-avatar avatar-m">M</div>
+      <div class="member-info">
+        <h3>Manik</h3>
+        <span class="member-role">🔵 Mobile Developer · Screens · UI Components · Language System</span>
+      </div>
+    </div>
+    <div class="contrib-section">
+      <h4>📱 Mobile Screens</h4>
+      <ul class="contrib-list">
+        <li><strong>LandingScreen.js</strong> (20KB) — beautiful home screen with feature highlights, quick access cards, and hero section for the BJCC mobile app</li>
+        <li><strong>SearchScreen.js</strong> (19KB) — full judicial case search with real-time filtering, category selection, language switching, and result cards</li>
+        <li><strong>CaseDetailsScreen.js</strong> (27KB — largest mobile screen) — complete case viewer with judgment sections, Bhashini in-app translation, citation browser, and share functionality</li>
+        <li><strong>AIAssistantScreen.js</strong> (9KB) — conversational AI chat with Text-to-Speech using <code>expo-speech</code> in the user's selected Indian language, plus suggested question pills</li>
+        <li><strong>ProfileScreen.js</strong> (19KB) — JWT-authenticated user profile with language preferences, usage stats, and logout</li>
+        <li><strong>LoginScreen.js</strong> and <strong>SignupScreen.js</strong> — mobile auth screens with smooth fade/slide animated transitions</li>
+        <li><strong>PaymentScreen.js</strong> (11KB) — Offline UPI Sound Wave payment UI for mobile with token creation and acoustic payment flow</li>
+        <li><strong>HomeScreenPremium.js</strong> (12KB) — premium upgraded home screen variant</li>
+      </ul>
+    </div>
+    <div class="contrib-section">
+      <h4>🎨 Mobile UI Components & Design System</h4>
+      <ul class="contrib-list">
+        <li><strong>FloatingTabBar.js</strong> (3.9KB) — custom glassmorphism bottom tab bar with BlurView background, gradient active indicator, and icon animations</li>
+        <li><strong>GlassCard.js</strong>, <strong>GlassInput.js</strong>, <strong>GlassPill.js</strong> — core glassmorphism UI primitives used throughout the app</li>
+        <li><strong>GradientButton.js</strong> — premium gradient CTA buttons with loading state and press animations</li>
+        <li><strong>ChatMessage.js</strong> — styled chat bubble component for user/bot messages with markdown-like formatting</li>
+        <li><strong>ResultCard.js</strong> — judicial case search result card displaying court, date, title, and snippet with tap-to-details</li>
+        <li><strong>LanguageBottomSheet.js</strong> (4.7KB) — bottom sheet modal for selecting language (Hindi/Dogri/Kashmiri/Urdu/English)</li>
+        <li><strong>theme.js</strong> — centralized design system with all color tokens, spacing constants, radius values, and gradient presets</li>
+        <li><strong>LanguageContext.js</strong> — React Context providing global language state and translations (<code>t()</code> helper) to all screens</li>
+        <li><strong>constants/languages.js</strong> — TTS locale mapping for all supported Indian languages (e.g., <code>hi → hi-IN</code>, <code>doi → hi-IN</code>)</li>
+        <li><strong>mobile/src/api/judicial.js</strong> — API client for all judicial search calls and AI chat requests from mobile with JWT auth headers</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ PROJECT ARCHITECTURE ════════════════ -->
+  <div class="section-title">🏗️ System Architecture</div>
+  <div class="section-subtitle">How the three layers connect together</div>
+  <div class="section-line"></div>
+
+  <div class="arch-box">BJCC Platform — Three-Layer Architecture
+─────────────────────────────────────────────────────────
+
+  ┌─────────────────────────────────────────────────────┐
+  │           🖥️  BACKEND  (Python FastAPI)              │
+  │                                                     │
+  │  ├── 🔐 Auth  (JWT + bcrypt + Google OAuth)         │
+  │  ├── 🔍 Judicial Search (3-tier fallback)           │
+  │  │      Indian Kanoon API → Web Scraper → NVIDIA AI │
+  │  ├── 🤖 AI Assistant (GPT-4o-mini + offline rules)  │
+  │  ├── 🌐 Bhashini Translation (3-tier fallback)      │
+  │  │      deep-translator → Bhashini ULCA → NVIDIA NIM│
+  │  ├── 🔊 Text-to-Speech (Bhashini → NVIDIA TTS)     │
+  │  ├── 🎙️ Voice-to-Text (OpenAI Whisper ASR)         │
+  │  ├── 💸 Offline UPI (Sound Wave Token System)       │
+  │  ├── 🗄️ MongoDB  (users + judicial_docs)            │
+  │  └── 📊 ML Anomaly (Isolation Forest + Stats)       │
+  └──────────────────────┬──────────────────────────────┘
+                         │  REST API  /api/innovation/
+          ┌──────────────┴──────────────┐
+          │                             │
+  ┌───────▼─────────┐        ┌──────────▼──────────┐
+  │  🌐 FRONTEND     │        │   📱 MOBILE APP      │
+  │  React + Vite   │        │   React Native Expo  │
+  │                 │        │                      │
+  │  ·Governance    │        │  ·Home Screen        │
+  │   Portal        │        │  ·Case Search        │
+  │  ·Complaint     │        │  ·AI Assistant       │
+  │   Filing        │        │  ·Case Details       │
+  │  ·Admin         │        │  ·Profile & Auth     │
+  │   Dashboard     │        │  ·UPI Payment        │
+  │  ·Judicial      │        │  ·Language Switch    │
+  │   Browse        │        │  (Android + iOS)     │
+  └─────────────────┘        └──────────────────────┘
+  localhost:5173              React Native Expo App</div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ TECH STACK ════════════════ -->
+  <div class="section-title">⚙️ Full Technology Stack</div>
+  <div class="section-subtitle">Every technology used in the project</div>
+  <div class="section-line"></div>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-layer">Backend</div>
+      <div class="tech-name">FastAPI + Uvicorn</div>
+      <div class="tech-desc">Python async REST API server with auto Swagger docs</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Database</div>
+      <div class="tech-name">MongoDB + pymongo</div>
+      <div class="tech-desc">Persistent storage with in-memory fallback mock</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Auth</div>
+      <div class="tech-name">JWT + bcrypt + Google OAuth</div>
+      <div class="tech-desc">HMAC-SHA256 tokens, encrypted passwords, social login</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">AI / LLM</div>
+      <div class="tech-name">OpenAI GPT-4o-mini</div>
+      <div class="tech-desc">Legal chat assistant, classification, officer briefing</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Translation</div>
+      <div class="tech-name">Bhashini ULCA API</div>
+      <div class="tech-desc">India's official government translation pipeline</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">AI Fallback</div>
+      <div class="tech-name">NVIDIA NIM (Llama 3.1)</div>
+      <div class="tech-desc">Translation + legal search fallback LLM</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Voice Input</div>
+      <div class="tech-name">OpenAI Whisper</div>
+      <div class="tech-desc">Speech-to-text in Indian languages</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Legal Data</div>
+      <div class="tech-name">Indian Kanoon</div>
+      <div class="tech-desc">Real Supreme Court & High Court judgment database</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">ML</div>
+      <div class="tech-name">scikit-learn + numpy</div>
+      <div class="tech-desc">Isolation Forest anomaly detection, NLP classification</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Frontend</div>
+      <div class="tech-name">React 18 + Vite</div>
+      <div class="tech-desc">Web governance portal with React Router v6</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">Mobile</div>
+      <div class="tech-name">React Native + Expo</div>
+      <div class="tech-desc">Cross-platform Android/iOS BJCC app</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-layer">DevOps</div>
+      <div class="tech-name">Docker + ngrok + EAS</div>
+      <div class="tech-desc">Containerization, tunneling, APK build</div>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ VS CHATGPT ════════════════ -->
+  <div class="section-title">🆚 Why BJCC is Better Than ChatGPT</div>
+  <div class="section-subtitle">What our project can do that ChatGPT simply cannot</div>
+  <div class="section-line"></div>
+
+  <div class="compare-grid">
+    <div class="compare-box our">
+      <h4>✅ Our BJCC Project</h4>
+      <div class="compare-item"><span class="icon">🔍</span> Searches REAL Indian court cases from Indian Kanoon live database</div>
+      <div class="compare-item"><span class="icon">🇮🇳</span> Integrated with India's official Bhashini government API</div>
+      <div class="compare-item"><span class="icon">🗣️</span> Speaks Dogri and Kashmiri using government-grade TTS models</div>
+      <div class="compare-item"><span class="icon">💸</span> Offline UPI payments via acoustic sound wave encoding — no internet needed</div>
+      <div class="compare-item"><span class="icon">📋</span> Full government complaint filing, tracking, and routing system</div>
+      <div class="compare-item"><span class="icon">📊</span> District admin dashboard with ML anomaly alerts</div>
+      <div class="compare-item"><span class="icon">🗄️</span> MongoDB database with persistent user accounts and case data</div>
+      <div class="compare-item"><span class="icon">📱</span> Dedicated React Native mobile app for citizens</div>
+      <div class="compare-item"><span class="icon">⚡</span> Works OFFLINE with rule-based fallbacks — never goes down</div>
+      <div class="compare-item"><span class="icon">🏛️</span> Specifically designed for J&K governance and regional laws</div>
+    </div>
+    <div class="compare-box theirs">
+      <h4>❌ ChatGPT</h4>
+      <div class="compare-item"><span class="icon">🚫</span> Cannot search Indian Kanoon — gives generic text only</div>
+      <div class="compare-item"><span class="icon">🚫</span> No access to Bhashini government API</div>
+      <div class="compare-item"><span class="icon">🚫</span> Cannot speak Dogri or Kashmiri with official government models</div>
+      <div class="compare-item"><span class="icon">🚫</span> Cannot process payments or encode audio tokens</div>
+      <div class="compare-item"><span class="icon">🚫</span> Cannot file, track, or route government complaints</div>
+      <div class="compare-item"><span class="icon">🚫</span> No dashboard, no admin roles, no government workflows</div>
+      <div class="compare-item"><span class="icon">🚫</span> No database — every conversation starts fresh with no memory</div>
+      <div class="compare-item"><span class="icon">🚫</span> Generic app — not purpose-built for Indian legal access</div>
+      <div class="compare-item"><span class="icon">🚫</span> Completely offline when OpenAI servers are down</div>
+      <div class="compare-item"><span class="icon">🚫</span> No concept of J&K governance, Dogri language, UT structure</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>BJCC (Our Project)</th>
+          <th>ChatGPT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Live Indian Court Case Search</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Bhashini Government API</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Dogri / Kashmiri Voice Output (TTS)</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Offline UPI via Sound Waves</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Government Complaint Filing System</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>District Admin Dashboard</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>ML Anomaly Detection (Isolation Forest)</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>MongoDB User Database</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Dedicated Mobile App (React Native)</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ Generic only</td></tr>
+        <tr><td>Whisper Voice Input (Indian Languages)</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>7MB Pre-cached Translation Database</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Indian Kanoon Live Web Scraper</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Works Without Internet (Offline Mode)</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>J&K Specific Governance Features</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>Duplicate Complaint Detection</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+        <tr><td>3-Tier Translation Fallback</td><td class="tag-yes">✅ YES</td><td class="tag-no">❌ NO</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ INNOVATIONS ════════════════ -->
+  <div class="section-title">🎯 Core Innovations</div>
+  <div class="section-subtitle">The two novel technical contributions of this project</div>
+  <div class="section-line"></div>
+
+  <div class="innovation-grid">
+    <div class="innovation-box i1">
+      <span class="innovation-num">1</span>
+      <span class="icon">⚖️</span>
+      <h4>Bhashini-Integrated Real-Time Judicial Assistant</h4>
+      <p>The first government-backed multilingual legal search system that allows Indian citizens to search real Supreme Court and High Court judgments, get AI-powered legal summaries in their native Dogri/Kashmiri/Hindi/Urdu language, use voice input to search cases, and hear legal judgments read aloud via Bhashini TTS. Integrates Indian Kanoon live data, NVIDIA NIM LLM, and OpenAI GPT-4o-mini in a resilient 3-tier fallback architecture.</p>
+    </div>
+    <div class="innovation-box i2">
+      <span class="innovation-num">2</span>
+      <span class="icon">🔊</span>
+      <h4>Offline UPI Micropayment via Sound Waves</h4>
+      <p>A completely novel peer-to-peer payment mechanism where a payment token is encoded as audio frequencies and played through the sender's speaker. The receiver's device microphone decodes the acoustic token — no internet connection required. Works purely through sound — making payments possible in areas with zero connectivity. Confirmed server-side once both parties reconnect.</p>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ API ENDPOINTS ════════════════ -->
+  <div class="section-title">🔑 API Endpoints</div>
+  <div class="section-subtitle">All available backend API routes</div>
+  <div class="section-line"></div>
+
+  <div class="endpoint"><span class="method post">POST</span><span class="endpoint-path">/api/innovation/auth/signup</span><span class="endpoint-desc">Register a new citizen account</span></div>
+  <div class="endpoint"><span class="method post">POST</span><span class="endpoint-path">/api/innovation/auth/login</span><span class="endpoint-desc">Login — returns JWT token</span></div>
+  <div class="endpoint"><span class="method get">GET</span><span class="endpoint-path">/api/innovation/auth/me</span><span class="endpoint-desc">Get current logged-in user details</span></div>
+  <div class="endpoint"><span class="method get">GET</span><span class="endpoint-path">/api/innovation/judicial/search</span><span class="endpoint-desc">Search court cases (keyword, court, act, language)</span></div>
+  <div class="endpoint"><span class="method get">GET</span><span class="endpoint-path">/api/innovation/judicial/{doc_id}</span><span class="endpoint-desc">Get a single case document with full judgment</span></div>
+  <div class="endpoint"><span class="method post">POST</span><span class="endpoint-path">/api/innovation/assistant/chat</span><span class="endpoint-desc">Ask the Bhashini AI judicial assistant</span></div>
+  <div class="endpoint"><span class="method post">POST</span><span class="endpoint-path">/api/innovation/voice-to-text</span><span class="endpoint-desc">Upload audio → get transcribed text via Whisper</span></div>
+  <div class="endpoint"><span class="method post">POST</span><span class="endpoint-path">/api/innovation/payments/create</span><span class="endpoint-desc">Create UPI sound wave acoustic token</span></div>
+  <div class="endpoint"><span class="method post">POST</span><span class="endpoint-path">/api/innovation/payments/confirm</span><span class="endpoint-desc">Confirm and verify decoded UPI token</span></div>
+  <div class="endpoint"><span class="method get">GET</span><span class="endpoint-path">/api/innovation/payments/{id}</span><span class="endpoint-desc">Get payment status by ID</span></div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ LANGUAGES ════════════════ -->
+  <div class="section-title">🌍 Supported Languages</div>
+  <div class="section-subtitle">Multilingual capabilities of the BJCC platform</div>
+  <div class="section-line"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Language</th><th>Code</th><th>Translation</th><th>Text-to-Speech</th><th>Voice Input (ASR)</th><th>UI Support</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>English</td><td><code>en</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td></tr>
+        <tr><td>Hindi</td><td><code>hi</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td></tr>
+        <tr><td>Urdu</td><td><code>ur</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td></tr>
+        <tr><td>Dogri</td><td><code>doi</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td></tr>
+        <tr><td>Kashmiri</td><td><code>ks</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td></tr>
+        <tr><td>Assamese</td><td><code>as</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge partial">— Partial</span></td><td><span class="lang-badge partial">Partial</span></td></tr>
+        <tr><td>Odia</td><td><code>or</code></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge">✅ Full</span></td><td><span class="lang-badge partial">— Partial</span></td><td><span class="lang-badge partial">Partial</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ RUN ════════════════ -->
+  <div class="section-title">🚀 How to Run the Project</div>
+  <div class="section-subtitle">Quick start for all three platforms</div>
+  <div class="section-line"></div>
+
+  <div class="card neutral" style="font-family: 'Courier New', monospace; font-size: 14px; line-height: 2.2;">
+    <div style="color: var(--muted); margin-bottom: 8px;"># ── Step 1: Start the Backend ──────────────────────────────</div>
+    <div style="color: #10B981;">run-backend.bat</div>
+    <div style="color: var(--muted); font-size: 12px; margin-bottom: 20px;">→ Opens at http://127.0.0.1:8000 · Auto-installs Python deps</div>
+
+    <div style="color: var(--muted); margin-bottom: 8px;"># ── Step 2: Start the Web Frontend (Governance Portal) ─────</div>
+    <div style="color: #818CF8;">run-frontend.bat</div>
+    <div style="color: var(--muted); font-size: 12px; margin-bottom: 20px;">→ Opens at http://localhost:5173 · React Vite Dev Server</div>
+
+    <div style="color: var(--muted); margin-bottom: 8px;"># ── Step 3: Start the Mobile App ───────────────────────────</div>
+    <div style="color: #F59E0B;">run-android.bat</div>
+    <div style="color: var(--muted); font-size: 12px; margin-bottom: 20px;">→ Launches React Native Expo on Android device</div>
+
+    <div style="color: var(--muted); margin-bottom: 8px;"># ── Step 4: Expose backend to mobile (optional) ────────────</div>
+    <div style="color: #06B6D4;">run-tunnel.bat</div>
+    <div style="color: var(--muted); font-size: 12px;">→ ngrok tunnel → mobile app can reach backend over internet</div>
+  </div>
+
+  <div class="card neutral" style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 16px;">
+    <div>
+      <div style="color: var(--muted); font-size: 12px; margin-bottom: 6px;">DEMO ACCOUNT</div>
+      <div style="font-size: 14px;">📧 <strong>demo@judicial.in</strong></div>
+      <div style="font-size: 14px;">🔑 <strong>demo1234</strong></div>
+    </div>
+    <div>
+      <div style="color: var(--muted); font-size: 12px; margin-bottom: 6px;">SWAGGER DOCS</div>
+      <div style="font-size: 14px;">📚 <strong>http://127.0.0.1:8000/docs</strong></div>
+      <div style="font-size: 12px; color: var(--muted);">Interactive API explorer</div>
+    </div>
+    <div>
+      <div style="color: var(--muted); font-size: 12px; margin-bottom: 6px;">MAIN DEMO PAGE</div>
+      <div style="font-size: 14px;">🏛️ <strong>http://127.0.0.1:8000/india-innovation</strong></div>
+      <div style="font-size: 12px; color: var(--muted);">Judicial + Payment demo</div>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ════════════════ CONCLUSION ════════════════ -->
+  <div class="section-title">📝 Conclusion</div>
+  <div class="section-subtitle">Final thoughts on the project and its significance</div>
+  <div class="section-line"></div>
+
+  <div class="card neutral">
+    <p style="font-size: 15px; line-height: 2; color: var(--text);">
+      The <strong style="color:white">BJCC project</strong> is a landmark prototype demonstrating how AI, multilingual technology, and government APIs can be combined to <mark>democratize access to justice in India</mark>. Unlike ChatGPT — which is a generic AI tool — BJCC is purpose-built for Indian citizens, integrating with official government infrastructure (Bhashini), real legal databases (Indian Kanoon), and providing services in regional languages that no commercial AI currently supports well.
+    </p>
+    <br/>
+    <p style="font-size: 14px; line-height: 2; color: var(--muted);">
+      The team of four — <strong style="color:#EF4444">Bhargvesh</strong> (Lead, Backend, MongoDB, Mobile), <strong style="color:#F59E0B">Anjali</strong> (Frontend, UI/UX), <strong style="color:#10B981">Aradhya</strong> (AI/NLP Services), and <strong style="color:#818CF8">Manik</strong> (Mobile Screens, Components) — has collectively built a production-quality prototype that would be directly deployable in a government digital services context. The project uniquely solves a real problem for millions of Indian citizens who have never had meaningful access to the judicial system in their own language.
+    </p>
+    <br/>
+    <p style="font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px;">
+      This is not just a college project — it is a working demonstration of how India's digital infrastructure (Bhashini, UPI, Indian Kanoon) can be unified into a citizen-first AI platform. 🇮🇳
+    </p>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p style="margin-bottom: 6px;">
+    <strong>Bharat Judicial Court Connect (BJCC)</strong> — JK Governance System · India Innovation Prototype
+  </p>
+  <p>Team: <strong>Bhargvesh</strong> (Lead) · <strong>Anjali</strong> · <strong>Aradhya</strong> · <strong>Manik</strong> &nbsp;|&nbsp; Minor Project Report · May 2026</p>
+  <p style="margin-top: 12px; font-size: 11px; opacity: 0.5;">
+    To save as PDF: Open in browser → Press Ctrl+P → Choose "Save as PDF" → Save
+  </p>
+</div>
+
+</body>
+</html>
